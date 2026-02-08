@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Deee 🌻</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffeef6);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: none;
+}
+
+.slide.active {
+    display: block;
+}
+
+h1 {
+    color: #ff5c8a;
+}
+
+p {
+    font-size: 18px;
+    color: #444;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.primary {
+    background: #ff5c8a;
+    color: white;
+}
+
+.secondary {
+    background: #ffc0d9;
+    color: #444;
+}
+
+.petal {
+    position: fixed;
+    top: -20px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide active" id="slide1">
+    <h1>Hieeee Deeeeee ✨</h1>
+    <button class="primary" onclick="nextSlide(2)">Hie 👋</button>
+</div>
+
+<div class="slide" id="slide2">
+    <p>
+        Happy Propose Day DEEE ✨<br><br>
+        Well as we discussed we'll go slowly ✨🌻 together in this journey.<br>
+        So not the right time to propose but...
+    </p>
+    <button class="primary" onclick="nextSlide(3)">But? 👀</button>
+</div>
+
+<div class="slide" id="slide3">
+    <h1>Will you accept this sunflower? 🌻</h1>
+    <button id="yesBtn" class="primary" onclick="celebrate()">Yes 💛</button>
+    <br>
+    <button class="secondary" onclick="noClicked()">No 😶</button>
+</div>
+
+<div class="slide" id="slide4">
+    <h1>YAYYYYY 🌻✨</h1>
+    <p>You just made this moment special 💛</p>
+</div>
+
+<script>
+var yesSize = 1;
+
+function nextSlide(num) {
+    var slides = document.querySelectorAll(".slide");
+    slides.forEach(function(s){
+        s.classList.remove("active");
+    });
+    document.getElementById("slide" + num).classList.add("active");
+}
+
+function noClicked() {
+    alert("Are you sure? Please say yes 🥺🌻");
+    yesSize += 0.2;
+    document.getElementById("yesBtn").style.transform = "scale(" + yesSize + ")";
+}
+
+function celebrate() {
+    nextSlide(4);
+    createPetals();
+}
+
+function createPetals() {
+    for (var i = 0; i < 30; i++) {
+        var petal = document.createElement("div");
+        petal.innerHTML = "🌸";
+        petal.classList.add("petal");
+
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(function(p){ return function(){ p.remove(); }; }(petal), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
